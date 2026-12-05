@@ -1,6 +1,6 @@
-# City Pulse — Omnichannel Retail Analytics (`clean.py` & `analysis.py` Reference)
+# City Pulse —  Retail Analytics (`clean.py` & `analysis.py` Reference)
 
-**City Pulse** is a Python (`pandas` and `numpy`) data engineering and analytics pipeline for processing 2025 multi-city omnichannel retail transaction logs across **Mumbai, Pune, Bengaluru, Delhi, and Hyderabad**.
+**City Pulse** is a Python (`pandas` and `numpy`) data engineering and analytics pipeline for processing retail transaction logs 
 
 > Looking for the repository file structure, environment setup, and commands to run the project? See [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 
@@ -12,7 +12,8 @@
 data/raw_data.csv ──▶ script/clean.py ──▶ data/cleaned_data.csv ──▶ script/analysis.py ──▶ Console Reports (10 KPIs & Tables)
 ```
 
-1. **`script/clean.py`** ingests the raw POS/e-commerce CSV (`data/raw_data.csv`), removes duplicates, normalizes inconsistent text/dates/numbers, imputes missing values using business logic, engineers revenue and time features, asserts zero remaining nulls, and exports `data/cleaned_data.csv`.
+1. **`script/clean.py`** ingests the raw CSV (`data/raw_data.csv`), removes duplicates, normalizes inconsistent text/dates/numbers, imputes missing values using business logic, engineers revenue and time features, asserts zero remaining nulls, and exports `data/cleaned_data.csv`.
+
 2. **`script/analysis.py`** reads `data/cleaned_data.csv` and produces 10 structured business intelligence reports covering revenue, city/zone leaderboards, category/SKU performance, monthly growth, weekday/weekend trends, customer retention, returns/cancellations, delivery satisfaction, discount elasticity, and payment adoption.
 
 ---
