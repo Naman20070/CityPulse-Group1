@@ -1,4 +1,4 @@
-# City Pulse —  Retail Analytics (`clean.py` & `analysis.py` Reference)
+# City Pulse —  Retail Analytics 
 
 **City Pulse** is a Python (`pandas` and `numpy`) data engineering and analytics pipeline for processing retail transaction logs 
 
