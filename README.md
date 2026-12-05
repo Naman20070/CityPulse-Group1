@@ -22,16 +22,16 @@
 data/raw_data.csv ──▶ script/clean.py ──▶ data/cleaned_data.csv ──▶ script/analysis.py ──▶ Console Reports (10 KPIs & Tables)
 ```
 
-1. **`script/clean.py`** ingests the raw CSV (`data/raw_data.csv`), removes duplicates, normalizes inconsistent text/dates/numbers, imputes missing values using business logic, engineers revenue and time features, asserts zero remaining nulls, and exports `data/cleaned_data.csv`.
+1. **`scripts/clean.py`** ingests the raw CSV (`data/raw_data.csv`), removes duplicates, normalizes inconsistent text/dates/numbers, imputes missing values using business logic, engineers revenue and time features, asserts zero remaining nulls, and exports `data/cleaned_data.csv`.
 
-2. **`script/analysis.py`** reads `data/cleaned_data.csv` and produces 10 structured business intelligence reports covering revenue, city/zone leaderboards, category/SKU performance, monthly growth, weekday/weekend trends, customer retention, returns/cancellations, delivery satisfaction, discount elasticity, and payment adoption.
+2. **`scripts/analysis.py`** reads `data/cleaned_data.csv` and produces 10 structured business intelligence reports covering revenue, city/zone leaderboards, category/SKU performance, monthly growth, weekday/weekend trends, customer retention, returns/cancellations, delivery satisfaction, discount elasticity, and payment adoption.
 
 ---
 
-## 1. `script/clean.py` — Data Cleaning & Feature Engineering
+## 1. `scripts/clean.py` — Data Cleaning & Feature Engineering
 
 ### What This File Does
-`script/clean.py` transforms corrupted raw transaction logs into an analysis-ready dataset with zero missing values and standardized types. It reads `data/raw_data.csv`, applies 10 sequential cleaning and enrichment stages, validates data integrity (`assert remaining_nulls == 0`), writes `data/cleaned_data.csv`, and prints a cleaning audit log to the console.
+`scripts/clean.py` transforms corrupted raw transaction logs into an analysis-ready dataset with zero missing values and standardized types. It reads `data/raw_data.csv`, applies 10 sequential cleaning and enrichment stages, validates data integrity (`assert remaining_nulls == 0`), writes `data/cleaned_data.csv`, and prints a cleaning audit log to the console.
 
 ### Module-Level Constants & Mappings
 
