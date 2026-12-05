@@ -32,7 +32,7 @@ def classify_discount_tier(discount_pct):
     return ">20% (Deep)"
 
 def main():
-    base_dir = Path(_file_).resolve().parent.parent
+    base_dir = Path(__file__).resolve().parent.parent
     cleaned_path = base_dir / "data" / "cleaned_data.csv"
 
     df = pd.read_csv(cleaned_path)
@@ -275,5 +275,5 @@ def main():
     print(city_payment_ctab.to_string())
 
 
-if _name_ == "_main_":
+if __name__ == "_main_":
     main()
