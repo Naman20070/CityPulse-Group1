@@ -11,6 +11,6 @@ fi
 
 source .venv/bin/activate
 pip install --upgrade pip
-pip install -r requirement.txt
+pip install -r requirements.txt
 
 echo "Setup complete! Activate environment with: source .venv/bin/activate"

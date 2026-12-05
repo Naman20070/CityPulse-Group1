@@ -19,7 +19,7 @@
 ## Pipeline Overview
 
 ```text
-data/raw_data.csv ──▶ script/clean.py ──▶ data/cleaned_data.csv ──▶ script/analysis.py ──▶ Console Reports (10 KPIs & Tables)
+data/raw_data.csv ──▶ scripts/clean.py ──▶ data/cleaned_data.csv ──▶ scripts/analysis.py ──▶ Console Reports (10 KPIs & Tables)
 ```
 
 1. **`scripts/clean.py`** ingests the raw CSV (`data/raw_data.csv`), removes duplicates, normalizes inconsistent text/dates/numbers, imputes missing values using business logic, engineers revenue and time features, asserts zero remaining nulls, and exports `data/cleaned_data.csv`.
@@ -42,7 +42,7 @@ data/raw_data.csv ──▶ script/clean.py ──▶ data/cleaned_data.csv ─�
 | `CITY_MAP` | `dict[str, str]` | Normalizes city typos and aliases (`"mumabi"` → `"Mumbai"`, `"bangalore"` → `"Bengaluru"`, `"new delhi"` → `"Delhi"`, `"hyd"` → `"Hyderabad"`, plus canonical lowercase city names). |
 | `ZONE_MAP` | `dict[str, str]` | Maps the 5 canonical cities to geographic regions (`Mumbai`/`Pune` → `"West"`, `Bengaluru`/`Hyderabad` → `"South"`, `Delhi` → `"North"`). |
 
-### Functions in `script/clean.py`
+### Functions in `scripts/clean.py`
 
 #### `normalize_payment(value)`
 - **Purpose:** Standardizes `Payment_Method` entries.
@@ -120,10 +120,10 @@ data/raw_data.csv ──▶ script/clean.py ──▶ data/cleaned_data.csv ─�
 
 ---
 
-## 2. `script/analysis.py` — Commercial & Operational Analytics
+## 2. `scripts/analysis.py` — Commercial & Operational Analytics
 
 ### What This File Does
-`script/analysis.py` ingests `data/cleaned_data.csv`, parses `Order_Date`, isolates `"Completed"` orders for commercial/revenue KPIs (while using the full dataset for fulfillment status, delivery-vs-rating correlation, and city payment mix), and prints **10 formatted analytical reports** to stdout.
+`scripts/analysis.py` ingests `data/cleaned_data.csv`, parses `Order_Date`, isolates `"Completed"` orders for commercial/revenue KPIs (while using the full dataset for fulfillment status, delivery-vs-rating correlation, and city payment mix), and prints **10 formatted analytical reports** to stdout.
 
 ### Module-Level Constants
 
@@ -133,7 +133,7 @@ data/raw_data.csv ──▶ script/clean.py ──▶ data/cleaned_data.csv ─�
 | `SEGMENT_ORDER` | `list[str]` | Canonical display order for customer tiers: `["VIP", "Loyalty", "Regular", "New"]`. |
 | `DISCOUNT_TIER_ORDER` | `list[str]` | Canonical display order for discount brackets: `["0% (Full Price)", "1%-10% (Low)", "11%-20% (Medium)", ">20% (Deep)"]`. |
 
-### Functions in `script/analysis.py`
+### Functions in `scripts/analysis.py`
 
 #### `classify_discount_tier(discount_pct)`
 - **Purpose:** Categorizes a decimal discount rate into a human-readable promotional tier.

@@ -2,7 +2,7 @@
 
 This guide explains the repository layout, environment setup, dataset flow, and how to run the **City Pulse** retail analytics pipeline.
 
-For a detailed technical breakdown of `script/clean.py` and `script/analysis.py`—including every constant, helper function, and pipeline step—see [README.md](README.md).
+For a detailed technical breakdown of `scripts/clean.py` and `scripts/analysis.py`—including every constant, helper function, and pipeline step—see [README.md](README.md).
 
 ---
 
@@ -19,7 +19,7 @@ CityPulse-Group1/
 ├── data/
 │   ├── raw_data.csv           # Raw dataset
 │   └── cleaned_data.csv       # Cleaned dataset (generated)
-└── script/
+└── scripts/
     ├── clean.py               # Cleans the raw data
     └── analysis.py            # Analyzes the cleaned data
 ```
@@ -33,11 +33,11 @@ CityPulse-Group1/
 | `Group.md` | Lists the group members and IDs. |
 | `capstone_instructions.md` | Original project brief and task list. |
 | `requirements.txt` | Lists the required Python libraries (`pandas`, `numpy`). |
-| `setup.sh` | Shell script for environment setup (currently empty). |
+| `setup.sh` | Creates `.venv`, activates it, and installs `requirements.txt`. |
 | `data/raw_data.csv` | Original raw sales data. |
 | `data/cleaned_data.csv` | Cleaned data created by `clean.py` and used by `analysis.py`. |
-| `script/clean.py` | Cleans `raw_data.csv` and saves `cleaned_data.csv`. |
-| `script/analysis.py` | Reads `cleaned_data.csv` and prints the business reports. |
+| `scripts/clean.py` | Cleans `raw_data.csv` and saves `cleaned_data.csv`. |
+| `scripts/analysis.py` | Reads `cleaned_data.csv` and prints the business reports. |
 
 ---
 
@@ -52,7 +52,7 @@ CityPulse-Group1/
 
 ## 3. How to Run the Project
 
-The pipeline must be executed **in order** from the repository root, because `script/analysis.py` depends on `data/cleaned_data.csv` produced by `script/clean.py`.
+The pipeline must be executed **in order** from the repository root, because `scripts/analysis.py` depends on `data/cleaned_data.csv` produced by `scripts/clean.py`.
 
 
 ### Step 1 — Clean the Raw Dataset
