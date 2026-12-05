@@ -4,6 +4,16 @@
 
 > Looking for the repository file structure, environment setup, and commands to run the project? See [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 
+## Team
+
+| Name      | Roll Number | Role   |
+| --------- | ----------- | ------ |
+| Naman     | AU25UG040   | Owner  |
+| Sarang    | AU25UG054   | Member |
+| Rehaan    | AU25UG046   | Member |
+| Thanmayee | AU25UG049   | Member |
+| Aayush    | AU25UG007   | Member |
+
 ---
 
 ## Pipeline Overview

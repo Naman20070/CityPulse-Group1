@@ -1,6 +1,6 @@
 # City Pulse — Project Structure & Execution Guide
 
-This guide explains the repository layout, environment setup, dataset flow, and how to run the **City Pulse** omnichannel retail analytics pipeline.
+This guide explains the repository layout, environment setup, dataset flow, and how to run the **City Pulse** retail analytics pipeline.
 
 For a detailed technical breakdown of `script/clean.py` and `script/analysis.py`—including every constant, helper function, and pipeline step—see [README.md](README.md).
 
