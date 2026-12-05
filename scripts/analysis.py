@@ -189,3 +189,113 @@ def analyze_customer_segments(completed):
     repeat_map = {}
     for seg in SEGMENT_ORDER:
         seg_orders = non_guest[non_guest["Customer_Segment"] == seg]
+        cust_counts = seg_orders.groupby("Customer_ID")["Transaction_ID"].count()
+        if len(cust_counts) > 0:
+            repeat_map[seg] = round(float((cust_counts > 1).sum()) / len(cust_counts) * 100.0, 2)
+        else:
+            repeat_map[seg] = 0.0
+
+    seg_summary["Repeat_Customer_Rate_Pct"] = seg_summary["Customer_Segment"].map(repeat_map)
+    print(seg_summary.to_string(index=False))
+
+
+def analyze_fulfillment_audit(df):
+    print("\n=== 7. ORDER FULFILLMENT & RETURN/CANCELLATION AUDIT ===")
+    overall_status = (df["Order_Status"].value_counts(normalize=True) * 100.0).round(2)
+    print("Overall Order Status Share (%):")
+    print(overall_status.to_string())
+
+    cat_status = (
+        pd.crosstab(df["Product_Category"], df["Order_Status"], normalize="index") * 100.0
+    ).round(2)
+    print("\nOrder Status Share (%) by Category:")
+    print(cat_status.to_string())
+
+    lost_df = df[df["Order_Status"].isin(["Returned", "Cancelled"])]
+    lost_by_status = lost_df.groupby("Order_Status")["Gross_Revenue"].sum().round(2)
+    total_lost_gross = round(float(lost_by_status.sum()), 2)
+    print("\nGross Revenue Lost to Returns & Cancellations:")
+    print(lost_by_status.to_string())
+    print(f"Total Lost Gross Revenue: ${total_lost_gross:,.2f}")
+
+
+def analyze_delivery_vs_rating(df):
+    print("\n=== 8. DELIVERY SPEED VS. CUSTOMER SATISFACTION ===")
+    pearson_r = float(df["Delivery_Days"].corr(df["Customer_Rating"]))
+    print(f"Pearson Correlation (Delivery_Days vs Customer_Rating): {pearson_r:.4f}")
+
+    delivery_table = (
+        df[df["Delivery_Days"].between(0, 7)]
+        .groupby("Delivery_Days", as_index=False)
+        .agg(
+            Orders=("Transaction_ID", "count"),
+            Mean_Rating=("Customer_Rating", lambda s: round(float(s.mean()), 2)),
+        )
+    )
+    print(delivery_table.to_string(index=False))
+
+
+def analyze_discount_elasticity(completed):
+    print("\n=== 9. DISCOUNT TIER ELASTICITY ANALYSIS ===")
+    completed_copy = completed.copy()
+    completed_copy["Discount_Tier"] = completed_copy["Discount_Pct"].apply(classify_discount_tier)
+    tier_table = (
+        completed_copy.groupby("Discount_Tier", as_index=False)
+        .agg(
+            Orders=("Transaction_ID", "count"),
+            Avg_Units_Per_Order=("Quantity", lambda s: round(float(s.mean()), 2)),
+            Avg_Net_Rev_Per_Order=("Net_Revenue", lambda s: round(float(s.mean()), 2)),
+            Total_Net_Revenue=("Net_Revenue", "sum"),
+        )
+        .set_index("Discount_Tier")
+        .reindex(DISCOUNT_TIER_ORDER)
+        .reset_index()
+    )
+    print(tier_table.to_string(index=False))
+
+
+def analyze_payment_methods(df, completed, net_revenue):
+    print("\n=== 10. PAYMENT METHOD ADOPTION & CITY CROSS-TABULATION ===")
+    payment_table = (
+        completed.groupby("Payment_Method", as_index=False)
+        .agg(
+            Transactions=("Transaction_ID", "count"),
+            Net_Revenue=("Net_Revenue", "sum"),
+        )
+        .sort_values("Transactions", ascending=False)
+        .reset_index(drop=True)
+    )
+    payment_table["Revenue_Share_Pct"] = (
+        payment_table["Net_Revenue"] / net_revenue * 100.0
+    ).round(2)
+    payment_table["AOV"] = (
+        payment_table["Net_Revenue"] / payment_table["Transactions"]
+    ).round(2)
+    print(payment_table.to_string(index=False))
+
+    city_payment_ctab = (
+        pd.crosstab(df["Store_City"], df["Payment_Method"], normalize="index") * 100.0
+    ).round(2)
+    print("\nPayment Method Share (%) by Store_City:")
+    print(city_payment_ctab.to_string())
+
+
+def main():
+    base_dir = Path(__file__).resolve().parent.parent
+    cleaned_path = base_dir / "data" / "cleaned_data.csv"
+
+    df, completed = load_data(cleaned_path)
+    net_revenue = analyze_topline_kpis(completed)
+    analyze_city_and_zone(completed, net_revenue)
+    analyze_category_and_skus(completed, net_revenue)
+    analyze_monthly_trend(completed)
+    analyze_day_of_week(completed)
+    analyze_customer_segments(completed)
+    analyze_fulfillment_audit(df)
+    analyze_delivery_vs_rating(df)
+    analyze_discount_elasticity(completed)
+    analyze_payment_methods(df, completed, net_revenue)
+
+
+if __name__ == "__main__":
+    main()
