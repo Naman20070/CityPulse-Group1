@@ -245,5 +245,5 @@ def main():
     print(f"Saved cleaned file to:       {out_path}")
 
 
-if __name__ == "_main_":
+if __name__ == "__main__":
     main()
