@@ -57,7 +57,7 @@ The pipeline must be executed **in order** from the repository root, because `sc
 
 ### Step 1 — Clean the Raw Dataset
 ```bash
-python script/clean.py
+python scripts/clean.py
 ```
 **What happens:**
 - Reads `data/raw_data.csv`
@@ -67,7 +67,7 @@ python script/clean.py
 
 ### Step 2 — Run the Business Analysis
 ```bash
-python script/analysis.py
+python scripts/analysis.py
 ```
 **What happens:**
 - Reads `data/cleaned_data.csv`
