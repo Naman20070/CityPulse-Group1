@@ -188,4 +188,4 @@ def analyze_customer_segments(completed):
     non_guest = completed[completed["Customer_ID"] != "GUEST"]
     repeat_map = {}
     for seg in SEGMENT_ORDER:
-        seg_orders = non
+        seg_orders = non_guest[non_guest["Customer_Segment"] == seg]
