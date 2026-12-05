@@ -11,5 +11,3 @@ City Pulse is a multi-city omnichannel retail analytics pipeline built with Pyth
    python scripts/clean.py
    python scripts/analysis.py
 
-
-entire readme.md file
