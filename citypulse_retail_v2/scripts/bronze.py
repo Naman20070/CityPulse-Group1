@@ -1,9 +1,15 @@
 import os
 import pandas as pd
+from pathlib import Path
 
 # File paths
-RAW_PATH = os.path.join("data", "raw_data.csv")
-BRONZE_PATH = os.path.join("data", "bronze_data.csv")
+BASE_DIR = Path(__file__).resolve().parent.parent  # .../citypulse_retail_v2
+DATA_DIR = BASE_DIR / "data"
+
+RAW_PATH = DATA_DIR / "raw_data.csv"
+BRONZE_PATH = DATA_DIR / "bronze_data.csv"
+
+df = pd.read_csv(RAW_PATH)
 
 # Mapping tables for standardizing text values
 CITY_MAP = {
