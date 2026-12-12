@@ -1,18 +1,21 @@
-import os
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-SILVER_PATH = os.path.join("data", "silver_data.csv")
-REPORTS_DIR = "reports"
+BASE_DIR = Path(__file__).resolve().parent.parent  # .../citypulse_retail_v2
+DATA_DIR = BASE_DIR / "data"
+REPORTS_DIR = BASE_DIR / "reports"
+
+SILVER_PATH = DATA_DIR / "silver_data.csv"
 
 
 def save_chart(filename):
     """Apply tight layout, save figure to reports/, and close it."""
     plt.tight_layout()
-    out_path = os.path.join(REPORTS_DIR, filename)
+    out_path = REPORTS_DIR / filename
     plt.savefig(out_path, dpi=150)
     plt.close()
     print(f"Saved {out_path}")
@@ -241,20 +244,20 @@ def plot_payment_by_city(pay_city_df):
 
 
 def main():
-    os.makedirs(REPORTS_DIR, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     silver_df = pd.read_csv(SILVER_PATH)
 
-    kpi_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_kpi_summary.csv"))
-    city_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_city_leaderboard.csv"))
-    cat_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_category_performance.csv"))
-    sku_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_top5_skus.csv"))
-    monthly_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_monthly_trend.csv"))
-    dow_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_day_of_week.csv"))
-    seg_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_customer_segments.csv"))
-    status_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_order_status.csv"))
-    delivery_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_delivery_vs_rating.csv"))
-    tier_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_discount_tiers.csv"))
-    pay_city_df = pd.read_csv(os.path.join(REPORTS_DIR, "gold_payment_by_city.csv"), index_col=0)
+    kpi_df = pd.read_csv(REPORTS_DIR / "gold_kpi_summary.csv")
+    city_df = pd.read_csv(REPORTS_DIR / "gold_city_leaderboard.csv")
+    cat_df = pd.read_csv(REPORTS_DIR / "gold_category_performance.csv")
+    sku_df = pd.read_csv(REPORTS_DIR / "gold_top5_skus.csv")
+    monthly_df = pd.read_csv(REPORTS_DIR / "gold_monthly_trend.csv")
+    dow_df = pd.read_csv(REPORTS_DIR / "gold_day_of_week.csv")
+    seg_df = pd.read_csv(REPORTS_DIR / "gold_customer_segments.csv")
+    status_df = pd.read_csv(REPORTS_DIR / "gold_order_status.csv")
+    delivery_df = pd.read_csv(REPORTS_DIR / "gold_delivery_vs_rating.csv")
+    tier_df = pd.read_csv(REPORTS_DIR / "gold_discount_tiers.csv")
+    pay_city_df = pd.read_csv(REPORTS_DIR / "gold_payment_by_city.csv", index_col=0)
 
     plot_kpi_summary(kpi_df)
     plot_city_revenue(city_df)

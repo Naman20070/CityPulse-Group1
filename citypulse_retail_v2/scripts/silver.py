@@ -1,8 +1,11 @@
-import os
+from pathlib import Path
 import pandas as pd
 
-BRONZE_PATH = os.path.join("data", "bronze_data.csv")
-SILVER_PATH = os.path.join("data", "silver_data.csv")
+BASE_DIR = Path(__file__).resolve().parent.parent  # .../citypulse_retail_v2
+DATA_DIR = BASE_DIR / "data"
+
+BRONZE_PATH = DATA_DIR / "bronze_data.csv"
+SILVER_PATH = DATA_DIR / "silver_data.csv"
 
 DISCOUNT_BINS = [-0.01, 0.0, 0.10, 0.20, 1.0]
 DISCOUNT_LABELS = [

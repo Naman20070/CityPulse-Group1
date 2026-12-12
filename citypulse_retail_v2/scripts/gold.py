@@ -1,8 +1,11 @@
-import os
+from pathlib import Path
 import pandas as pd
 
-SILVER_PATH = os.path.join("data", "silver_data.csv")
-REPORTS_DIR = "reports"
+BASE_DIR = Path(__file__).resolve().parent.parent  # .../citypulse_retail_v2
+DATA_DIR = BASE_DIR / "data"
+REPORTS_DIR = BASE_DIR / "reports"
+
+SILVER_PATH = DATA_DIR / "silver_data.csv"
 
 WEEKDAY_ORDER = [
     "Monday",
@@ -23,15 +26,13 @@ DISCOUNT_TIER_ORDER = [
 
 
 def save_and_print(title, df, filename, index=False):
-    """Print a summary table cleanly and export it to reports/."""
     print(f"\n=== {title} ===")
     print(df.to_string(index=index))
-    out_path = os.path.join(REPORTS_DIR, filename)
+    out_path = REPORTS_DIR / filename
     df.to_csv(out_path, index=index)
 
-
 def main():
-    os.makedirs(REPORTS_DIR, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(SILVER_PATH)
     completed = df[df["Order_Status"] == "Completed"].copy()
 
